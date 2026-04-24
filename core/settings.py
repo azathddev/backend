@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure--g#=$jz@2%mdgy(xkff&*v**7=7$s1h)7g2@vnx@(7d6804i9a
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['example.com']
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -39,13 +39,15 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework.authtoken',
-    'bank'
+    'bank.apps.BankConfig',
 ]
+
+AUTH_USER_MODEL = 'bank.User'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES':[
-        'bank.authentication.BearerToken'
-    ]
+        'bank.authentication.BearerToken',
+    ],
 }
 
 MIDDLEWARE = [
